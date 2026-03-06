@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Arsenal – Yapay Zeka Araçları Rehberi</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c14;
+  --surface: #0f1724;
+  --surface2: #162035;
+  --surface3: #1d2d4a;
+  --accent: #00e5ff;
+  --accent2: #7c3aed;
+  --accent3: #f59e0b;
+  --text: #e2e8f0;
+  --text-dim: #7a8ba8;
+  --border: rgba(0,229,255,0.12);
+  --free: #10b981;
+  --paid: #f59e0b;
+  --limited: #8b5cf6;
+  --card-bg: rgba(15,23,36,0.85);
+  --glow: 0 0 30px rgba(0,229,255,0.15);
+  --radius: 16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:3px;}
+
+/* BG EFFECTS */
+.bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(ellipse 80% 50% at 20% 10%, rgba(124,58,237,0.12) 0%, transparent 60%),
+  radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0,229,255,0.08) 0%, transparent 60%),
+  radial-gradient(ellipse 40% 30% at 60% 30%, rgba(245,158,11,0.05) 0%, transparent 60%);}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);
+  background-size:50px 50px;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:rgba(8,12,20,0.85);border-bottom:1px solid var(--border);}
+.header-inner{max-width:1400px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--accent2),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(0,229,255,0.3);}
+.logo-text{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.header-stats{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap;}
+.stat-badge{display:flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--text-dim);}
+.stat-badge span{color:var(--accent);font-weight:600;font-size:14px;}
+.dot-online{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;animation:pulse2 1.5s ease-in-out infinite;}
+@keyframes pulse2{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.admin-btn{padding:8px 18px;background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;border-radius:20px;color:#fff;font-family:'Syne',sans-serif;font-weight:600;font-size:13px;cursor:pointer;transition:all .3s;text-decoration:none;}
+.admin-btn:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(124,58,237,0.4);}
+
+/* HERO */
+.hero{position:relative;z-index:1;text-align:center;padding:80px 24px 60px;}
+.hero-tag{display:inline-block;background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.3);color:var(--accent);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:500;margin-bottom:20px;letter-spacing:1px;}
+.hero h1{font-size:clamp(36px,6vw,72px);font-weight:800;line-height:1.1;margin-bottom:16px;}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2) 50%,var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{color:var(--text-dim);font-size:18px;max-width:600px;margin:0 auto 32px;line-height:1.7;}
+.search-wrap{position:relative;max-width:600px;margin:0 auto;}
+.search-wrap input{width:100%;padding:16px 56px 16px 24px;background:var(--surface2);border:1px solid var(--border);border-radius:40px;color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:all .3s;}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,255,0.1);}
+.search-wrap input::placeholder{color:var(--text-dim);}
+.search-icon{position:absolute;right:20px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:20px;pointer-events:none;}
+
+/* FILTERS */
+.filters-section{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 24px 32px;}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.filter-label{color:var(--text-dim);font-size:13px;font-weight:500;white-space:nowrap;}
+.filter-btn{padding:8px 18px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-size:13px;cursor:pointer;transition:all .3s;font-family:'DM Sans',sans-serif;white-space:nowrap;}
+.filter-btn:hover,.filter-btn.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600;}
+.price-btn{padding:8px 18px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-size:13px;cursor:pointer;transition:all .3s;font-family:'DM Sans',sans-serif;}
+.price-btn:hover{border-color:var(--text-dim);}
+.price-btn.active-free{background:var(--free);color:#fff;border-color:var(--free);}
+.price-btn.active-paid{background:var(--paid);color:#000;border-color:var(--paid);}
+.price-btn.active-limited{background:var(--limited);color:#fff;border-color:var(--limited);}
+
+/* CATEGORY SECTION */
+.section{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 24px 60px;}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
+.section-header h2{font-size:24px;font-weight:700;}
+.section-header .cat-icon{font-size:28px;}
+.count-badge{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:4px 10px;font-size:12px;color:var(--text-dim);}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+
+/* AI CARD */
+.ai-card{position:relative;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all .4s;backdrop-filter:blur(10px);overflow:visible;}
+.ai-card::before{content:'';position:absolute;inset:-1px;border-radius:calc(var(--radius)+1px);background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:0;transition:opacity .3s;z-index:-1;}
+.ai-card:hover{transform:translateY(-4px);border-color:transparent;box-shadow:0 12px 40px rgba(0,0,0,0.4),var(--glow);}
+.ai-card:hover::before{opacity:0.5;}
+.card-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;}
+.card-logo{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;background:var(--surface3);border:1px solid var(--border);}
+.card-info h3{font-size:16px;font-weight:700;margin-bottom:4px;}
+.price-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:600;}
+.price-free{background:rgba(16,185,129,0.15);color:var(--free);border:1px solid rgba(16,185,129,0.3);}
+.price-paid{background:rgba(245,158,11,0.15);color:var(--paid);border:1px solid rgba(245,158,11,0.3);}
+.price-limited{background:rgba(139,92,246,0.15);color:var(--limited);border:1px solid rgba(139,92,246,0.3);}
+.card-desc{font-size:13px;color:var(--text-dim);line-height:1.6;margin-bottom:14px;}
+.card-actions{display:flex;gap:8px;opacity:0;transform:translateY(6px);transition:all .3s;}
+.ai-card:hover .card-actions{opacity:1;transform:translateY(0);}
+.action-btn{flex:1;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:center;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:4px;}
+.action-btn:hover{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600;}
+.visit-btn{width:100%;margin-top:10px;padding:10px;background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;border-radius:10px;color:#fff;font-family:'Syne',sans-serif;font-weight:600;font-size:13px;cursor:pointer;opacity:0;transform:translateY(6px);transition:all .3s;}
+.ai-card:hover .visit-btn{opacity:1;transform:translateY(0);}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:24px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.6);}
+.modal-header{padding:24px 24px 0;display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.modal-logo{width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;background:var(--surface3);}
+.modal-title h2{font-size:20px;margin-bottom:6px;}
+.modal-body{padding:0 24px 24px;}
+.modal-tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:16px;}
+.modal-tab{padding:8px 16px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;}
+.modal-tab.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600;}
+.modal-content{display:none;}
+.modal-content.active{display:block;}
+.modal-close{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--text-dim);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{background:var(--accent2);color:#fff;border-color:var(--accent2);}
+.prompt-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;font-size:13px;color:var(--text-dim);line-height:1.6;position:relative;}
+.prompt-card h4{color:var(--text);font-size:14px;margin-bottom:8px;}
+.copy-btn{position:absolute;top:10px;right:10px;padding:4px 10px;background:var(--surface3);border:1px solid var(--border);border-radius:8px;color:var(--text-dim);font-size:11px;cursor:pointer;transition:all .2s;}
+.copy-btn:hover{background:var(--accent);color:#000;}
+.link-card{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;text-decoration:none;color:var(--text);transition:all .3s;}
+.link-card:hover{border-color:var(--accent);background:var(--surface3);}
+.link-icon{font-size:20px;flex-shrink:0;}
+.link-card h4{font-size:14px;margin-bottom:4px;}
+.link-card p{font-size:12px;color:var(--text-dim);}
+.visit-big{width:100%;padding:14px;background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;border-radius:12px;color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;cursor:pointer;margin-top:16px;transition:all .3s;}
+.visit-big:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,229,255,0.3);}
+
+/* ADMIN */
+.admin-overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.8);backdrop-filter:blur(15px);align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px;}
+.admin-overlay.open{display:flex;}
+.admin-panel{background:var(--surface);border:1px solid var(--border);border-radius:24px;max-width:900px;width:100%;margin:auto;}
+.admin-header{padding:24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.admin-header h2{font-size:22px;font-weight:700;}
+.admin-header span{font-size:28px;}
+.admin-close{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--text-dim);cursor:pointer;font-size:18px;}
+.admin-tabs{display:flex;padding:16px 24px;gap:8px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.admin-tab{padding:8px 18px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;}
+.admin-tab.active{background:var(--accent2);color:#fff;border-color:var(--accent2);}
+.admin-body{padding:24px;}
+.admin-section{display:none;}
+.admin-section.active{display:block;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:13px;color:var(--text-dim);margin-bottom:6px;font-weight:500;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:all .3s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,255,0.1);}
+.form-group textarea{resize:vertical;min-height:90px;}
+.form-group select option{background:var(--surface2);}
+.submit-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;border-radius:12px;color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all .3s;margin-top:8px;}
+.submit-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,58,237,0.4);}
+.admin-list{margin-top:20px;}
+.admin-item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;}
+.admin-item-info{flex:1;}
+.admin-item-info h4{font-size:14px;margin-bottom:2px;}
+.admin-item-info p{font-size:12px;color:var(--text-dim);}
+.del-btn{padding:6px 12px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);border-radius:8px;color:#ef4444;font-size:12px;cursor:pointer;transition:all .2s;}
+.del-btn:hover{background:#ef4444;color:#fff;}
+
+/* LOGIN */
+.login-overlay{display:none;position:fixed;inset:0;z-index:400;background:rgba(0,0,0,0.85);backdrop-filter:blur(20px);align-items:center;justify-content:center;}
+.login-overlay.open{display:flex;}
+.login-box{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:40px;max-width:400px;width:100%;margin:20px;text-align:center;}
+.login-box h2{font-size:24px;margin-bottom:8px;}
+.login-box p{color:var(--text-dim);font-size:14px;margin-bottom:28px;}
+.login-logo{font-size:50px;margin-bottom:20px;}
+.login-err{color:#ef4444;font-size:13px;margin-top:8px;display:none;}
+
+/* STATS PANEL */
+.stats-overview{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 24px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;transition:all .3s;}
+.stat-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.stat-card .num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-card .lbl{font-size:13px;color:var(--text-dim);margin-top:4px;}
+.stat-card .icon{font-size:28px;margin-bottom:8px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;right:30px;z-index:999;background:var(--surface2);border:1px solid var(--accent);border-radius:12px;padding:14px 20px;color:var(--text);font-size:14px;transform:translateY(100px);opacity:0;transition:all .4s;max-width:300px;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 20px;color:var(--text-dim);}
+.empty .e-icon{font-size:48px;margin-bottom:12px;}
+
+/* FOOTER */
+footer{position:relative;z-index:1;text-align:center;padding:30px;color:var(--text-dim);font-size:13px;border-top:1px solid var(--border);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .cards-grid{grid-template-columns:1fr 1fr;}
+  .hero h1{font-size:32px;}
+  .admin-panel{border-radius:0;}
+}
+@media(max-width:480px){
+  .cards-grid{grid-template-columns:1fr;}
+  .header-stats{display:none;}
+  .hero{padding:50px 16px 40px;}
+  .filters-section,.section,.stats-overview{padding-left:16px;padding-right:16px;}
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.ai-card{animation:fadeUp .5s ease both;}
+
+/* CAT COLORS */
+.cat-yazi .card-logo{background:linear-gradient(135deg,rgba(0,229,255,0.15),rgba(0,229,255,0.05));}
+.cat-resim .card-logo{background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(245,158,11,0.05));}
+.cat-video .card-logo{background:linear-gradient(135deg,rgba(239,68,68,0.15),rgba(239,68,68,0.05));}
+.cat-ses .card-logo{background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(16,185,129,0.05));}
+.cat-ceviri .card-logo{background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(139,92,246,0.05));}
+.cat-dil .card-logo{background:linear-gradient(135deg,rgba(236,72,153,0.15),rgba(236,72,153,0.05));}
+.cat-diger .card-logo{background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(99,102,241,0.05));}
+
+/* SECTION DIVIDER */
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);max-width:1400px;margin:0 auto 40px;padding:0 24px;}
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">🤖</div>
+      <div class="logo-text">AI Arsenal</div>
+    </a>
+    <div class="header-stats">
+      <div class="stat-badge"><div class="dot-online"></div> Online: <span id="hdr-online">0</span></div>
+      <div class="stat-badge">👁 Toplam Ziyaret: <span id="hdr-total">0</span></div>
+      <div class="stat-badge">🧰 Araç: <span id="hdr-tools">0</span></div>
+    </div>
+    <button class="admin-btn" onclick="openLogin()">⚙️ Admin</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🚀 En Kapsamlı Yapay Zeka Rehberi</div>
+  <h1>Tüm <em>Yapay Zeka</em> Araçları<br>Tek Bir Yerde</h1>
+  <p>Yüzlerce AI aracını keşfedin, karşılaştırın, hazır promptlarla hemen kullanmaya başlayın.</p>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Araç, kategori veya özellik ara..." oninput="filterAll()">
+    <div class="search-icon">🔍</div>
+  </div>
+</div>
+
+<!-- STATS OVERVIEW -->
+<div class="stats-overview" id="statsGrid"></div>
+
+<!-- FILTERS -->
+<div class="filters-section">
+  <div class="filter-row">
+    <span class="filter-label">📂 Kategori:</span>
+    <button class="filter-btn active" onclick="setCat('all',this)">Tümü</button>
+    <span id="catFilterBtns"></span>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">💰 Fiyat:</span>
+    <button class="price-btn" id="pbAll" onclick="setPrice('all')">Tümü</button>
+    <button class="price-btn" id="pbFree" onclick="setPrice('free')">🟢 Ücretsiz</button>
+    <button class="price-btn" id="pbPaid" onclick="setPrice('paid')">🟡 Ücretli</button>
+    <button class="price-btn" id="pbLimited" onclick="setPrice('limited')">🟣 Sınırlı</button>
+  </div>
+</div>
+
+<!-- TOOL SECTIONS -->
+<div id="toolSections"></div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 AI Arsenal — Tüm Yapay Zeka Araçları Rehberi &nbsp;|&nbsp; <span style="color:var(--accent)">❤️ ile yapıldı</span></p>
+</footer>
+
+<!-- TOOL MODAL -->
+<div class="modal-overlay" id="toolModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-logo" id="mLogo"></div>
+      <div class="modal-title">
+        <h2 id="mName"></h2>
+        <span id="mPriceTag"></span>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="modal-tab active" onclick="switchTab('prompts',this)">💬 Hazır Promptlar</button>
+        <button class="modal-tab" onclick="switchTab('videos',this)">🎬 Video</button>
+        <button class="modal-tab" onclick="switchTab('trainings',this)">📚 Eğitim</button>
+      </div>
+      <div class="modal-content active" id="tab-prompts"></div>
+      <div class="modal-content" id="tab-videos"></div>
+      <div class="modal-content" id="tab-trainings"></div>
+      <button class="visit-big" id="visitBtn" onclick="visitTool()">🌐 Araca Git →</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN OVERLAY -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <div class="login-logo">🔐</div>
+    <h2>Admin Girişi</h2>
+    <p>AI Arsenal yönetim paneline erişmek için giriş yapın</p>
+    <div class="form-group"><label>Kullanıcı Adı</label><input type="text" id="loginUser" placeholder="admin"></div>
+    <div class="form-group"><label>Şifre</label><input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div class="login-err" id="loginErr">❌ Hatalı kullanıcı adı veya şifre</div>
+    <button class="submit-btn" onclick="doLogin()">Giriş Yap</button>
+    <button class="submit-btn" style="background:var(--surface2);margin-top:8px;color:var(--text-dim);box-shadow:none;" onclick="closeLogin()">Vazgeç</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <span>⚙️</span>
+      <h2>Admin Paneli</h2>
+      <div style="margin-left:12px;font-size:13px;color:var(--text-dim);">Hoş geldin, <span style="color:var(--accent)">Admin</span></div>
+      <button class="admin-close modal-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdmin('tools',this)">🧰 Araçlar</button>
+      <button class="admin-tab" onclick="switchAdmin('addTool',this)">➕ Araç Ekle</button>
+      <button class="admin-tab" onclick="switchAdmin('cats',this)">📂 Kategoriler</button>
+      <button class="admin-tab" onclick="switchAdmin('prompts',this)">💬 Promptlar</button>
+      <button class="admin-tab" onclick="switchAdmin('stats',this)">📊 İstatistikler</button>
+    </div>
+    <div class="admin-body">
+
+      <!-- ARAÇLAR LİSTESİ -->
+      <div class="admin-section active" id="adm-tools">
+        <h3 style="margin-bottom:16px;">Kayıtlı Araçlar</h3>
+        <div id="adminToolsList"></div>
+      </div>
+
+      <!-- ARAÇ EKLE -->
+      <div class="admin-section" id="adm-addTool">
+        <h3 style="margin-bottom:16px;">Yeni Araç Ekle</h3>
+        <div class="form-group"><label>Araç Adı*</label><input type="text" id="at-name" placeholder="örn. ChatGPT"></div>
+        <div class="form-group"><label>Kategori*</label><select id="at-cat"><option value="">Kategori seç</option></select></div>
+        <div class="form-group"><label>Fiyat Tipi*</label>
+          <select id="at-price">
+            <option value="free">Ücretsiz</option>
+            <option value="paid">Ücretli</option>
+            <option value="limited">Sınırlı Ücretsiz</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Website URL*</label><input type="url" id="at-url" placeholder="https://..."></div>
+        <div class="form-group"><label>Emoji İkon</label><input type="text" id="at-icon" placeholder="🤖" maxlength="4"></div>
+        <div class="form-group"><label>Kısa Açıklama</label><textarea id="at-desc" placeholder="Bu araç hakkında kısa açıklama..."></textarea></div>
+        <button class="submit-btn" onclick="addTool()">✅ Aracı Ekle</button>
+      </div>
+
+      <!-- KATEGORİLER -->
+      <div class="admin-section" id="adm-cats">
+        <h3 style="margin-bottom:16px;">Kategoriler</h3>
+        <div class="form-group"><label>Kategori Adı*</label><input type="text" id="nc-name" placeholder="örn. Müzik AI"></div>
+        <div class="form-group"><label>Emoji İkon</label><input type="text" id="nc-icon" placeholder="🎵" maxlength="4"></div>
+        <div class="form-group"><label>CSS Sınıf Adı (küçük harf)</label><input type="text" id="nc-slug" placeholder="muzik"></div>
+        <button class="submit-btn" onclick="addCategory()">✅ Kategori Ekle</button>
+        <div class="admin-list" id="catsList"></div>
+      </div>
+
+      <!-- PROMPTLAR -->
+      <div class="admin-section" id="adm-prompts">
+        <h3 style="margin-bottom:16px;">Prompt Yönetimi</h3>
+        <div class="form-group"><label>Araç Seç*</label><select id="pr-tool"></select></div>
+        <div class="form-group"><label>Prompt Başlığı</label><input type="text" id="pr-title" placeholder="örn. Makale Yazma"></div>
+        <div class="form-group"><label>Prompt Metni*</label><textarea id="pr-text" placeholder="Prompt içeriği..."></textarea></div>
+        <div class="form-group"><label>Video Link (isteğe bağlı)</label><input type="url" id="pr-video" placeholder="https://youtube.com/..."></div>
+        <div class="form-group"><label>Eğitim Linki (isteğe bağlı)</label><input type="url" id="pr-train" placeholder="https://..."></div>
+        <div class="form-group"><label>Eğitim Açıklaması</label><input type="text" id="pr-trainDesc" placeholder="örn. Udemy Kursu"></div>
+        <button class="submit-btn" onclick="addPrompt()">✅ Prompt Ekle</button>
+        <div class="admin-list" id="promptsList" style="margin-top:20px;"></div>
+      </div>
+
+      <!-- İSTATİSTİKLER -->
+      <div class="admin-section" id="adm-stats">
+        <h3 style="margin-bottom:16px;">📊 Site İstatistikleri</h3>
+        <div id="adminStats"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== DATABASE (localStorage) =====================
+const DB = {
+  get(k,def){try{const v=localStorage.getItem('aidb_'+k);return v?JSON.parse(v):def;}catch{return def;}},
+  set(k,v){try{localStorage.setItem('aidb_'+k,JSON.stringify(v));}catch{}}
+};
+
+// ===================== INITIAL DATA =====================
+function initData(){
+  if(DB.get('initialized',false))return;
+
+  const cats=[
+    {id:'yazi',name:'Yazı & Metin',icon:'✍️',slug:'cat-yazi'},
+    {id:'resim',name:'Resim & Görsel',icon:'🎨',slug:'cat-resim'},
+    {id:'video',name:'Video',icon:'🎬',slug:'cat-video'},
+    {id:'ses',name:'Ses & Müzik',icon:'🎵',slug:'cat-ses'},
+    {id:'ceviri',name:'Çeviri',icon:'🌍',slug:'cat-ceviri'},
+    {id:'dil',name:'Dil İşleme',icon:'🧠',slug:'cat-dil'},
+    {id:'diger',name:'Diğer',icon:'🔧',slug:'cat-diger'}
+  ];
+
+  const tools=[
+    {id:'chatgpt',name:'ChatGPT',cat:'yazi',price:'limited',url:'https://chat.openai.com',icon:'💬',desc:'OpenAI tarafından geliştirilen, metin tabanlı konuşma yapay zekası.'},
+    {id:'claude',name:'Claude',cat:'yazi',price:'limited',url:'https://claude.ai',icon:'🤖',desc:'Anthropic\'in güçlü ve güvenli yapay zeka asistanı.'},
+    {id:'gemini',name:'Gemini',cat:'yazi',price:'limited',url:'https://gemini.google.com',icon:'✨',desc:'Google\'ın çok modlu yapay zeka asistanı.'},
+    {id:'copilot',name:'GitHub Copilot',cat:'yazi',price:'paid',url:'https://github.com/features/copilot',icon:'👨‍💻',desc:'Kodlama sürecini hızlandıran AI kod asistanı.'},
+    {id:'jasper',name:'Jasper AI',cat:'yazi',price:'paid',url:'https://www.jasper.ai',icon:'📝',desc:'Pazarlama ve içerik üretimi için AI yazı asistanı.'},
+    {id:'grammarly',name:'Grammarly',cat:'yazi',price:'limited',url:'https://www.grammarly.com',icon:'📖',desc:'Yazım hatalarını düzelten ve stil önerileri sunan AI.'},
+    {id:'midjourney',name:'Midjourney',cat:'resim',price:'paid',url:'https://www.midjourney.com',icon:'🖼️',desc:'Metin ile görsel oluşturan güçlü AI sanat aracı.'},
+    {id:'dalle',name:'DALL·E 3',cat:'resim',price:'limited',url:'https://openai.com/dall-e-3',icon:'🎭',desc:'OpenAI\'nin ileri düzey görsel üretim sistemi.'},
+    {id:'stable',name:'Stable Diffusion',cat:'resim',price:'free',url:'https://stability.ai',icon:'🌅',desc:'Açık kaynak, ücretsiz görsel üretim modeli.'},
+    {id:'adobe-ff',name:'Adobe Firefly',cat:'resim',price:'limited',url:'https://firefly.adobe.com',icon:'🔥',desc:'Adobe\'nin kreatif profesyoneller için AI görsel aracı.'},
+    {id:'canva-ai',name:'Canva AI',cat:'resim',price:'limited',url:'https://www.canva.com',icon:'🎪',desc:'Tasarım platformuna entegre AI görsel araçları.'},
+    {id:'runway',name:'Runway ML',cat:'video',price:'limited',url:'https://runwayml.com',icon:'🎥',desc:'Video düzenleme ve üretimi için yaratıcı AI araçları.'},
+    {id:'sora',name:'Sora',cat:'video',price:'paid',url:'https://sora.com',icon:'🎞️',desc:'OpenAI\'nin metin ile video oluşturan modeli.'},
+    {id:'synthesia',name:'Synthesia',cat:'video',price:'paid',url:'https://www.synthesia.io',icon:'👤',desc:'AI avatarlarla video üretim platformu.'},
+    {id:'heygen',name:'HeyGen',cat:'video',price:'limited',url:'https://www.heygen.com',icon:'🎙️',desc:'Konuşan avatar ve video çeviri platformu.'},
+    {id:'eleven',name:'ElevenLabs',cat:'ses',price:'limited',url:'https://elevenlabs.io',icon:'🔊',desc:'Doğal sesi taklit eden ileri düzey metin-ses dönüştürücü.'},
+    {id:'mubert',name:'Mubert',cat:'ses',price:'limited',url:'https://mubert.com',icon:'🎶',desc:'AI ile özel müzik üretim platformu.'},
+    {id:'suno',name:'Suno AI',cat:'ses',price:'limited',url:'https://suno.com',icon:'🎤',desc:'Şarkı sözleri ile tam şarkı üreten AI müzik aracı.'},
+    {id:'whisper',name:'Whisper',cat:'ses',price:'free',url:'https://openai.com/whisper',icon:'🗣️',desc:'OpenAI\'nin açık kaynak ses-metin dönüştürme modeli.'},
+    {id:'deepl',name:'DeepL',cat:'ceviri',price:'limited',url:'https://www.deepl.com',icon:'🌐',desc:'Nüanslı ve doğru çevirisiyle öne çıkan AI çeviri aracı.'},
+    {id:'google-translate',name:'Google Translate',cat:'ceviri',price:'free',url:'https://translate.google.com',icon:'🔤',desc:'Dünyanın en yaygın kullanılan ücretsiz AI çeviri servisi.'},
+    {id:'spacy',name:'spaCy',cat:'dil',price:'free',url:'https://spacy.io',icon:'🧩',desc:'Endüstriyel düzeyde doğal dil işleme Python kütüphanesi.'},
+    {id:'hugging',name:'Hugging Face',cat:'dil',price:'free',url:'https://huggingface.co',icon:'🤗',desc:'NLP modelleri için açık platform ve model merkezi.'},
+    {id:'notion-ai',name:'Notion AI',cat:'diger',price:'paid',url:'https://www.notion.so/product/ai',icon:'📓',desc:'Notion\'a entegre, not ve proje yönetimi AI asistanı.'},
+    {id:'perplexity',name:'Perplexity AI',cat:'diger',price:'limited',url:'https://www.perplexity.ai',icon:'🔭',desc:'Kaynak gösteren, araştırma odaklı AI arama motoru.'},
+    {id:'gamma',name:'Gamma App',cat:'diger',price:'limited',url:'https://gamma.app',icon:'📊',desc:'Sunum ve belge oluşturmak için AI destekli platform.'},
+    {id:'tome',name:'Tome',cat:'diger',price:'limited',url:'https://tome.app',icon:'📋',desc:'AI ile hızlı sunum ve hikaye anlatımı platformu.'}
+  ];
+
+  const promptsData=[
+    {id:'p1',toolId:'chatgpt',title:'Makale Yazma',text:'Sen deneyimli bir içerik yazarısın. [KONU] hakkında 1000 kelimelik SEO dostu, okuyucu ilgisini çekecek, giriş-gelişme-sonuç bölümlü bir makale yaz. Başlık dahil 5 alt başlık kullan.'},
+    {id:'p2',toolId:'chatgpt',title:'E-posta Taslağı',text:'[KONU] hakkında [ALICI] kişisine profesyonel, nazik ve ikna edici bir e-posta yaz. Ton: resmi ama samimi. Max 200 kelime.'},
+    {id:'p3',toolId:'claude',title:'Kod İnceleme',text:'Aşağıdaki kodu incele ve şunları yap: 1) Hataları listele 2) Performans iyileştirme öner 3) Okunabilirlik için refactor et. Kod: [KOD]'},
+    {id:'p4',toolId:'midjourney',title:'Portre Fotoğraf',text:'Cinematic portrait of [SUBJECT], golden hour lighting, shallow depth of field, 85mm lens, bokeh background, professional photography, 8k --ar 3:4 --v 6'},
+    {id:'p5',toolId:'midjourney',title:'Manzara',text:'Breathtaking landscape of [YER], aerial view, dramatic sky, volumetric light, ultra-realistic, National Geographic style, --ar 16:9 --v 6 --q 2'},
+    {id:'p6',toolId:'dalle',title:'Logo Tasarım',text:'Minimalist logo for [ŞİRKET ADI] company in [SEKTÖR], clean design, vector style, white background, professional'},
+    {id:'p7',toolId:'eleven',title:'Hikaye Anlatımı',text:'[METİN] → Bu metni dramatik, sıcak, merak uyandırıcı bir hikaye anlatıcı sesiyle oku. Tempo: orta. Duraklamalar doğal olsun.'},
+    {id:'p8',toolId:'deepl',title:'Teknik Çeviri',text:'[METİN] metnini [KAYNAK DİL]\'den [HEDEF DİL]\'e çevir. Teknik terminoloji korunsun, okuyucu kitlesi: profesyoneller.'},
+    {id:'p9',toolId:'gemini',title:'Veri Analizi',text:'Aşağıdaki veriyi analiz et: [VERİ]. Bana şunları söyle: 1) Öne çıkan trendler 2) Anomaliler 3) Öneriler 4) Görsel sunum önerileri'},
+    {id:'p10',toolId:'suno',title:'Şarkı Oluştur',text:'[KONU] hakkında [TÜR] türünde, [DUYGU] hissettiren, Türkçe sözlü bir şarkı oluştur. Nakarat 4 satır, kıta 8 satır olsun.'}
+  ];
+
+  const videosData=[
+    {id:'v1',toolId:'chatgpt',title:'ChatGPT Başlangıç Rehberi',desc:'ChatGPT\'yi sıfırdan öğrenin',url:'https://www.youtube.com/watch?v=oc1szT5FSmQ'},
+    {id:'v2',toolId:'midjourney',title:'Midjourney v6 Tutorial',desc:'Prompt yazma teknikleri',url:'https://www.youtube.com/watch?v=gLCwMkKbIkQ'},
+    {id:'v3',toolId:'claude',title:'Claude AI İnceleme 2024',desc:'Claude\'un güçlü yönleri',url:'https://www.youtube.com/watch?v=wa3nnHK2HZA'},
+    {id:'v4',toolId:'eleven',title:'ElevenLabs Ses Klonlama',desc:'Sesini AI ile klonla',url:'https://www.youtube.com/watch?v=1VFUwuFMNUk'},
+    {id:'v5',toolId:'runway',title:'Runway AI Video Tutorial',desc:'Video düzenleme ve üretimi',url:'https://www.youtube.com/watch?v=nByslCe7MHo'},
+    {id:'v6',toolId:'deepl',title:'DeepL vs Google Translate',desc:'Hangisi daha iyi?',url:'https://www.youtube.com/watch?v=aNZOFhKD0sY'}
+  ];
+
+  const trainingsData=[
+    {id:'tr1',toolId:'chatgpt',title:'ChatGPT ve Yapay Zeka Kursu',desc:'Udemy - Türkçe',url:'https://www.udemy.com/course/chatgpt/'},
+    {id:'tr2',toolId:'chatgpt',title:'Prompt Engineering Guide',desc:'OpenAI Resmi Dokümantasyon',url:'https://platform.openai.com/docs/guides/prompt-engineering'},
+    {id:'tr3',toolId:'midjourney',title:'Midjourney Resmi Dokümantasyon',desc:'Resmi kılavuz',url:'https://docs.midjourney.com/'},
+    {id:'tr4',toolId:'claude',title:'Anthropic Dokümantasyon',desc:'Claude kullanım rehberi',url:'https://docs.anthropic.com/'},
+    {id:'tr5',toolId:'eleven',title:'ElevenLabs Resmi Kılavuz',desc:'Ses klonlama ve TTS',url:'https://elevenlabs.io/docs/'},
+    {id:'tr6',toolId:'hugging',title:'Hugging Face NLP Kursu',desc:'Ücretsiz NLP eğitimi',url:'https://huggingface.co/learn/nlp-course/'}
+  ];
+
+  DB.set('categories',cats);
+  DB.set('tools',tools);
+  DB.set('prompts',promptsData);
+  DB.set('videos',videosData);
+  DB.set('trainings',trainingsData);
+  DB.set('totalVisits',0);
+  DB.set('online',Math.floor(Math.random()*8)+2);
+  DB.set('initialized',true);
+}
+
+// ===================== STATE =====================
+let currentCat='all';
+let currentPrice='all';
+let currentTool=null;
+const ADMIN={user:'Admin',pass:'Admin123**'};
+
+// ===================== BOOT =====================
+initData();
+trackVisit();
+renderAll();
+
+function trackVisit(){
+  let v=DB.get('totalVisits',0);
+  DB.set('totalVisits',v+1);
+  updateHeaderStats();
+}
+
+function updateHeaderStats(){
+  const tools=DB.get('tools',[]);
+  const visits=DB.get('totalVisits',0);
+  const online=DB.get('online',3);
+  document.getElementById('hdr-online').textContent=online;
+  document.getElementById('hdr-total').textContent=visits.toLocaleString();
+  document.getElementById('hdr-tools').textContent=tools.length;
+}
+
+// ===================== RENDER =====================
+function renderAll(){
+  renderStats();
+  renderCatFilters();
+  renderSections();
+}
+
+function renderStats(){
+  const cats=DB.get('categories',[]);
+  const tools=DB.get('tools',[]);
+  const visits=DB.get('totalVisits',0);
+  const online=DB.get('online',3);
+
+  let html=`
+    <div class="stat-card"><div class="icon">👁</div><div class="num">${visits.toLocaleString()}</div><div class="lbl">Toplam Ziyaret</div></div>
+    <div class="stat-card"><div class="icon">🟢</div><div class="num">${online}</div><div class="lbl">Şu An Online</div></div>
+    <div class="stat-card"><div class="icon">🧰</div><div class="num">${tools.length}</div><div class="lbl">Toplam Araç</div></div>
+  `;
+  cats.forEach(c=>{
+    const cnt=tools.filter(t=>t.cat===c.id).length;
+    html+=`<div class="stat-card"><div class="icon">${c.icon}</div><div class="num">${cnt}</div><div class="lbl">${c.name}</div></div>`;
+  });
+  document.getElementById('statsGrid').innerHTML=html;
+  updateHeaderStats();
+}
+
+function renderCatFilters(){
+  const cats=DB.get('categories',[]);
+  let html='';
+  cats.forEach(c=>{
+    html+=`<button class="filter-btn" onclick="setCat('${c.id}',this)">${c.icon} ${c.name}</button>`;
+  });
+  document.getElementById('catFilterBtns').innerHTML=html;
+}
+
+function renderSections(){
+  const cats=DB.get('categories',[]);
+  const allTools=DB.get('tools',[]);
+  const search=(document.getElementById('searchInput')||{}).value||'';
+
+  let filtered=allTools.filter(t=>{
+    const matchCat=currentCat==='all'||t.cat===currentCat;
+    const matchPrice=currentPrice==='all'||t.price===currentPrice;
+    const matchSearch=!search||t.name.toLowerCase().includes(search.toLowerCase())||t.desc.toLowerCase().includes(search.toLowerCase());
+    return matchCat&&matchPrice&&matchSearch;
+  });
+
+  const container=document.getElementById('toolSections');
+  let html='';
+
+  const renderCats=currentCat==='all'?cats:cats.filter(c=>c.id===currentCat);
+
+  renderCats.forEach((c,ci)=>{
+    const catTools=filtered.filter(t=>t.cat===c.id);
+    if(!catTools.length)return;
+    if(ci>0) html+='<div class="section-divider"></div>';
+    html+=`<div class="section">
+      <div class="section-header">
+        <span class="cat-icon">${c.icon}</span>
+        <h2>${c.name}</h2>
+        <span class="count-badge">${catTools.length} araç</span>
+      </div>
+      <div class="cards-grid">
+        ${catTools.map((t,i)=>renderCard(t,c,i)).join('')}
+      </div>
+    </div>`;
+  });
+
+  if(!html){
+    html=`<div class="empty"><div class="e-icon">🔍</div><p>Araç bulunamadı. Filtreleri değiştirmeyi deneyin.</p></div>`;
+  }
+
+  container.innerHTML=html;
+}
+
+function renderCard(t,c,i){
+  const priceLabels={free:'🟢 Ücretsiz',paid:'🟡 Ücretli',limited:'🟣 Sınırlı'};
+  const priceClasses={free:'price-free',paid:'price-paid',limited:'price-limited'};
+  return `<div class="ai-card ${c.slug}" style="animation-delay:${i*0.05}s" onclick="openModal('${t.id}')">
+    <div class="card-top">
+      <div class="card-logo">${t.icon||'🤖'}</div>
+      <div class="card-info">
+        <h3>${t.name}</h3>
+        <span class="price-tag ${priceClasses[t.price]||'price-limited'}">${priceLabels[t.price]||t.price}</span>
+      </div>
+    </div>
+    <div class="card-desc">${t.desc||''}</div>
+    <div class="card-actions">
+      <button class="action-btn" onclick="event.stopPropagation();openModal('${t.id}','prompts')">💬 Prompt</button>
+      <button class="action-btn" onclick="event.stopPropagation();openModal('${t.id}','videos')">🎬 Video</button>
+      <button class="action-btn" onclick="event.stopPropagation();openModal('${t.id}','trainings')">📚 Eğitim</button>
+    </div>
+    <button class="visit-btn" onclick="event.stopPropagation();window.open('${t.url}','_blank')">🌐 Araca Git →</button>
+  </div>`;
+}
+
+// ===================== FILTERS =====================
+function setCat(id,el){
+  currentCat=id;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderSections();
+}
+
+function setPrice(p){
+  currentPrice=p;
+  document.getElementById('pbAll').className='price-btn'+(p==='all'?' active-all':'');
+  document.getElementById('pbFree').className='price-btn'+(p==='free'?' active-free':'');
+  document.getElementById('pbPaid').className='price-btn'+(p==='paid'?' active-paid':'');
+  document.getElementById('pbLimited').className='price-btn'+(p==='limited'?' active-limited':'');
+  if(p==='all')document.getElementById('pbAll').style.background='var(--accent)';
+  renderSections();
+}
+
+function filterAll(){renderSections();}
+
+// ===================== MODAL =====================
+function openModal(toolId,tab='prompts'){
+  const tools=DB.get('tools',[]);
+  const t=tools.find(x=>x.id===toolId);
+  if(!t)return;
+  currentTool=t;
+
+  const priceLabels={free:'🟢 Ücretsiz',paid:'🟡 Ücretli',limited:'🟣 Sınırlı'};
+  const priceClasses={free:'price-free',paid:'price-paid',limited:'price-limited'};
+
+  document.getElementById('mLogo').textContent=t.icon||'🤖';
+  document.getElementById('mName').textContent=t.name;
+  document.getElementById('mPriceTag').innerHTML=`<span class="price-tag ${priceClasses[t.price]||''}">${priceLabels[t.price]||t.price}</span>`;
+
+  // Prompts
+  const prompts=DB.get('prompts',[]).filter(p=>p.toolId===toolId);
+  let pHtml='';
+  if(!prompts.length){pHtml='<div class="empty"><div class="e-icon">💬</div><p>Henüz prompt eklenmedi.</p></div>';}
+  else prompts.forEach(p=>{
+    pHtml+=`<div class="prompt-card"><h4>${p.title}</h4><p>${p.text}</p><button class="copy-btn" onclick="copyText(\`${p.text.replace(/`/g,"'")}\`)">📋 Kopyala</button></div>`;
+  });
+  document.getElementById('tab-prompts').innerHTML=pHtml;
+
+  // Videos
+  const videos=DB.get('videos',[]).filter(v=>v.toolId===toolId);
+  let vHtml='';
+  if(!videos.length){vHtml='<div class="empty"><div class="e-icon">🎬</div><p>Henüz video eklenmedi.</p></div>';}
+  else videos.forEach(v=>{
+    vHtml+=`<a class="link-card" href="${v.url}" target="_blank"><div class="link-icon">▶️</div><div><h4>${v.title}</h4><p>${v.desc||''}</p></div></a>`;
+  });
+  document.getElementById('tab-videos').innerHTML=vHtml;
+
+  // Trainings
+  const trainings=DB.get('trainings',[]).filter(tr=>tr.toolId===toolId);
+  let tHtml='';
+  if(!trainings.length){tHtml='<div class="empty"><div class="e-icon">📚</div><p>Henüz eğitim eklenmedi.</p></div>';}
+  else trainings.forEach(tr=>{
+    tHtml+=`<a class="link-card" href="${tr.url}" target="_blank"><div class="link-icon">📖</div><div><h4>${tr.title}</h4><p>${tr.desc||''}</p></div></a>`;
+  });
+  document.getElementById('tab-trainings').innerHTML=tHtml;
+
+  // Switch to requested tab
+  document.querySelectorAll('.modal-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.modal-content').forEach(c=>c.classList.remove('active'));
+  const tabMap={prompts:0,videos:1,trainings:2};
+  const tabs=document.querySelectorAll('.modal-tab');
+  const contents=document.querySelectorAll('.modal-content');
+  tabs[tabMap[tab]].classList.add('active');
+  contents[tabMap[tab]].classList.add('active');
+
+  document.getElementById('toolModal').classList.add('open');
+}
+
+function switchTab(name,el){
+  document.querySelectorAll('.modal-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.modal-content').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+function closeModal(){document.getElementById('toolModal').classList.remove('open');}
+function visitTool(){if(currentTool)window.open(currentTool.url,'_blank');}
+function copyText(t){navigator.clipboard.writeText(t).catch(()=>{});showToast('✅ Prompt kopyalandı!');}
+
+// ===================== LOGIN / ADMIN =====================
+function openLogin(){document.getElementById('loginOverlay').classList.add('open');}
+function closeLogin(){document.getElementById('loginOverlay').classList.remove('open');document.getElementById('loginErr').style.display='none';}
+function doLogin(){
+  const u=document.getElementById('loginUser').value;
+  const p=document.getElementById('loginPass').value;
+  if(u===ADMIN.user&&p===ADMIN.pass){closeLogin();openAdmin();}
+  else{document.getElementById('loginErr').style.display='block';}
+}
+
+function openAdmin(){
+  renderAdminTools();
+  renderAdminCats();
+  renderAdminPrompts();
+  renderAdminStats();
+  populateAdminSelects();
+  document.getElementById('adminOverlay').classList.add('open');
+}
+function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');}
+function switchAdmin(sec,el){
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('adm-'+sec).classList.add('active');
+}
+
+function renderAdminTools(){
+  const tools=DB.get('tools',[]);
+  const cats=DB.get('categories',[]);
+  let html='';
+  tools.forEach(t=>{
+    const c=cats.find(x=>x.id===t.cat)||{name:t.cat,icon:'🔧'};
+    const priceLabels={free:'Ücretsiz',paid:'Ücretli',limited:'Sınırlı'};
+    html+=`<div class="admin-item">
+      <div style="font-size:24px">${t.icon||'🤖'}</div>
+      <div class="admin-item-info"><h4>${t.name}</h4><p>${c.icon} ${c.name} • ${priceLabels[t.price]||t.price}</p></div>
+      <button class="del-btn" onclick="deleteTool('${t.id}')">🗑️</button>
+    </div>`;
+  });
+  document.getElementById('adminToolsList').innerHTML=html||'<p style="color:var(--text-dim)">Henüz araç yok.</p>';
+}
+
+function renderAdminCats(){
+  const cats=DB.get('categories',[]);
+  const tools=DB.get('tools',[]);
+  let html='';
+  cats.forEach(c=>{
+    const cnt=tools.filter(t=>t.cat===c.id).length;
+    html+=`<div class="admin-item">
+      <div style="font-size:24px">${c.icon}</div>
+      <div class="admin-item-info"><h4>${c.name}</h4><p>${cnt} araç</p></div>
+      <button class="del-btn" onclick="deleteCat('${c.id}')">🗑️</button>
+    </div>`;
+  });
+  document.getElementById('catsList').innerHTML=html;
+}
+
+function renderAdminPrompts(){
+  const prompts=DB.get('prompts',[]);
+  const tools=DB.get('tools',[]);
+  let html='';
+  prompts.forEach(p=>{
+    const t=tools.find(x=>x.id===p.toolId)||{name:p.toolId};
+    html+=`<div class="admin-item">
+      <div style="font-size:20px">💬</div>
+      <div class="admin-item-info"><h4>${p.title}</h4><p>${t.name}</p></div>
+      <button class="del-btn" onclick="deletePrompt('${p.id}')">🗑️</button>
+    </div>`;
+  });
+  document.getElementById('promptsList').innerHTML=html;
+}
+
+function renderAdminStats(){
+  const tools=DB.get('tools',[]);
+  const cats=DB.get('categories',[]);
+  const prompts=DB.get('prompts',[]);
+  const visits=DB.get('totalVisits',0);
+  const online=DB.get('online',3);
+  const free=tools.filter(t=>t.price==='free').length;
+  const paid=tools.filter(t=>t.price==='paid').length;
+  const limited=tools.filter(t=>t.price==='limited').length;
+  document.getElementById('adminStats').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+      <div class="admin-item" style="flex-direction:column;text-align:center;"><div style="font-size:32px;font-family:Syne;font-weight:800;color:var(--accent)">${visits}</div><div style="font-size:13px;color:var(--text-dim)">Toplam Ziyaret</div></div>
+      <div class="admin-item" style="flex-direction:column;text-align:center;"><div style="font-size:32px;font-family:Syne;font-weight:800;color:#10b981">${online}</div><div style="font-size:13px;color:var(--text-dim)">Online</div></div>
+      <div class="admin-item" style="flex-direction:column;text-align:center;"><div style="font-size:32px;font-family:Syne;font-weight:800;color:var(--accent2)">${tools.length}</div><div style="font-size:13px;color:var(--text-dim)">Araç</div></div>
+      <div class="admin-item" style="flex-direction:column;text-align:center;"><div style="font-size:32px;font-family:Syne;font-weight:800;color:var(--accent3)">${cats.length}</div><div style="font-size:13px;color:var(--text-dim)">Kategori</div></div>
+    </div>
+    <div class="admin-item"><div style="font-size:16px;flex:1">🟢 Ücretsiz Araçlar</div><span style="color:var(--free);font-weight:700">${free}</span></div>
+    <div class="admin-item"><div style="font-size:16px;flex:1">🟡 Ücretli Araçlar</div><span style="color:var(--paid);font-weight:700">${paid}</span></div>
+    <div class="admin-item"><div style="font-size:16px;flex:1">🟣 Sınırlı Araçlar</div><span style="color:var(--limited);font-weight:700">${limited}</span></div>
+    <div class="admin-item"><div style="font-size:16px;flex:1">💬 Promptlar</div><span style="color:var(--accent);font-weight:700">${prompts.length}</span></div>
+  `;
+}
+
+function populateAdminSelects(){
+  const cats=DB.get('categories',[]);
+  const tools=DB.get('tools',[]);
+
+  let catOpts='<option value="">Kategori seç</option>';
+  cats.forEach(c=>{catOpts+=`<option value="${c.id}">${c.icon} ${c.name}</option>`;});
+  document.getElementById('at-cat').innerHTML=catOpts;
+
+  let toolOpts='<option value="">Araç seç</option>';
+  tools.forEach(t=>{toolOpts+=`<option value="${t.id}">${t.icon} ${t.name}</option>`;});
+  document.getElementById('pr-tool').innerHTML=toolOpts;
+}
+
+// ===================== CRUD =====================
+function addTool(){
+  const name=document.getElementById('at-name').value.trim();
+  const cat=document.getElementById('at-cat').value;
+  const price=document.getElementById('at-price').value;
+  const url=document.getElementById('at-url').value.trim();
+  const icon=document.getElementById('at-icon').value||'🤖';
+  const desc=document.getElementById('at-desc').value.trim();
+  if(!name||!cat||!url){showToast('❌ Zorunlu alanları doldurun!');return;}
+  const tools=DB.get('tools',[]);
+  const id='tool_'+Date.now();
+  tools.push({id,name,cat,price,url,icon,desc});
+  DB.set('tools',tools);
+  ['at-name','at-url','at-icon','at-desc'].forEach(i=>document.getElementById(i).value='');
+  showToast('✅ Araç eklendi!');
+  renderAll();renderAdminTools();populateAdminSelects();renderAdminStats();
+}
+
+function addCategory(){
+  const name=document.getElementById('nc-name').value.trim();
+  const icon=document.getElementById('nc-icon').value||'🔧';
+  const slug=document.getElementById('nc-slug').value||name.toLowerCase().replace(/\s+/g,'');
+  if(!name){showToast('❌ Kategori adı gerekli!');return;}
+  const cats=DB.get('categories',[]);
+  const id='cat_'+Date.now();
+  cats.push({id,name,icon,slug:'cat-'+slug});
+  DB.set('categories',cats);
+  ['nc-name','nc-icon','nc-slug'].forEach(i=>document.getElementById(i).value='');
+  showToast('✅ Kategori eklendi!');
+  renderAll();renderAdminCats();populateAdminSelects();renderAdminStats();
+}
+
+function addPrompt(){
+  const toolId=document.getElementById('pr-tool').value;
+  const title=document.getElementById('pr-title').value.trim();
+  const text=document.getElementById('pr-text').value.trim();
+  const video=document.getElementById('pr-video').value.trim();
+  const trainUrl=document.getElementById('pr-train').value.trim();
+  const trainDesc=document.getElementById('pr-trainDesc').value.trim();
+  if(!toolId||!text){showToast('❌ Araç ve prompt metni gerekli!');return;}
+
+  if(text){
+    const prompts=DB.get('prompts',[]);
+    prompts.push({id:'p'+Date.now(),toolId,title:title||'Prompt',text});
+    DB.set('prompts',prompts);
+  }
+  if(video){
+    const videos=DB.get('videos',[]);
+    videos.push({id:'v'+Date.now(),toolId,title:title||'Video',desc:'',url:video});
+    DB.set('videos',videos);
+  }
+  if(trainUrl){
+    const trainings=DB.get('trainings',[]);
+    trainings.push({id:'tr'+Date.now(),toolId,title:trainDesc||'Eğitim',desc:'',url:trainUrl});
+    DB.set('trainings',trainings);
+  }
+
+  ['pr-title','pr-text','pr-video','pr-train','pr-trainDesc'].forEach(i=>document.getElementById(i).value='');
+  showToast('✅ İçerik eklendi!');
+  renderAdminPrompts();renderAdminStats();
+}
+
+function deleteTool(id){
+  if(!confirm('Bu aracı silmek istediğinize emin misiniz?'))return;
+  let tools=DB.get('tools',[]);
+  tools=tools.filter(t=>t.id!==id);
+  DB.set('tools',tools);
+  showToast('🗑️ Araç silindi.');
+  renderAll();renderAdminTools();renderAdminStats();
+}
+
+function deleteCat(id){
+  if(!confirm('Bu kategoriyi silmek istediğinize emin misiniz?'))return;
+  let cats=DB.get('categories',[]);
+  cats=cats.filter(c=>c.id!==id);
+  DB.set('categories',cats);
+  showToast('🗑️ Kategori silindi.');
+  renderAll();renderAdminCats();renderAdminStats();
+}
+
+function deletePrompt(id){
+  let prompts=DB.get('prompts',[]);
+  prompts=prompts.filter(p=>p.id!==id);
+  DB.set('prompts',prompts);
+  showToast('🗑️ Prompt silindi.');
+  renderAdminPrompts();renderAdminStats();
+}
+
+// ===================== TOAST =====================
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// Close modals on overlay click
+document.getElementById('toolModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.getElementById('loginOverlay').addEventListener('click',function(e){if(e.target===this)closeLogin();});
+document.getElementById('adminOverlay').addEventListener('click',function(e){if(e.target===this)closeAdmin();});
+
+// Simulate online users changing
+setInterval(()=>{
+  const o=Math.max(1,DB.get('online',3)+Math.floor(Math.random()*3)-1);
+  DB.set('online',Math.min(o,20));
+  document.getElementById('hdr-online').textContent=o;
+},8000);
+
+// Price filter init
+document.getElementById('pbAll').style.background='var(--accent)';
+document.getElementById('pbAll').style.color='#000';
+</script>
+</body>
+</html>
